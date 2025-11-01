@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Engineer's Cake</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --gray-900: #1a202c;
+            --gray-800: #2d3748;
+            --gray-50: #f8f9fa;
+            --yellow-400: #f6e05e;
+            --yellow-500: #ecc94b;
+            --yellow-600: #d69e2e;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .header-content {
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--yellow-400);
+        }
+
+        .logo-text {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .header-subtitle {
+            color: #cbd5e0;
+            font-size: 1.125rem;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 56rem;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #4a5568;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .flavor-section {
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #edf2f7;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-900);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .primary-section .section-title::before {
+            background-color: var(--yellow-400);
+        }
+
+        .secondary-section .section-title::before {
+            background-color: #a0aec0;
+        }
+
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .flavor-card {
+            border: 2px solid;
+            border-radius: 1rem;
+            padding: 1rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .flavor-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .primary-section .flavor-card {
+            border-color: var(--yellow-400);
+            background-color: #fefcbf;
+        }
+
+        .secondary-section .flavor-card {
+            border-color: #a0aec0;
+            background-color: #f7fafc;
+        }
+
+        .flavor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .flavor-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .primary-section .flavor-name {
+            color: #975a16;
+        }
+
+        .secondary-section .flavor-name {
+            color: #4a5568;
+        }
+
+        .quantity-badge {
+            background-color: var(--yellow-400);
+            color: var(--white);
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quantity-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .decrease-btn {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .decrease-btn:hover:not(:disabled) {
+            background-color: #cbd5e0;
+        }
+
+        .decrease-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .quantity-display {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .primary-section .quantity-display {
+            color: #975a16;
+        }
+
+        .secondary-section .quantity-display {
+            color: #4a5568;
+        }
+
+        .increase-btn {
+            background-color: var(--yellow-400);
+            color: var(--white);
+        }
+
+        .increase-btn:hover {
+            background-color: var(--yellow-500);
+        }
+
+        .order-summary {
+            background: linear-gradient(135deg, var(--yellow-400), var(--yellow-500));
+            border-radius: 1rem;
+            padding: 1.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        .summary-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .summary-content {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .summary-text h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .summary-text p {
+            opacity: 0.9;
+        }
+
+        .submit-btn {
+            background-color: var(--white);
+            color: var(--yellow-600);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #f7fafc;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background-color: #c6f6d5;
+            border: 1px solid #68d391;
+            color: #276749;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-section {
+            background-color: var(--gray-900);
+            border-radius: 1rem;
+            padding: 2rem;
+            color: var(--white);
+            margin-top: 4rem;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--yellow-400);
+        }
+
+        .contact-text {
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: #2d3748;
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .spinner {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid var(--yellow-600);
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* WhatsApp instructions modal */
+        .whatsapp-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <i class="fas fa-birthday-cake logo-icon"></i>
+                <h1 class="logo-text">The Engineer's Cake</h1>
+            </div>
+            <p class="header-subtitle">Deliciosas tortas artesanales hechas con amor y precisión</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h2 class="hero-title">Elige tus sabores favoritos</h2>
+            <p class="hero-description">Selecciona los sabores de torta que deseas y la cantidad. ¡Tu pedido llegará directamente a nuestro equipo!</p>
+        </section>
+
+        <form id="orderForm">
+            <!-- Primary Flavors -->
+            <section class="flavor-section primary-section">
+                <h3 class="section-title">Sabores Principales</h3>
+                <div class="flavors-grid" id="primaryFlavors">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Secondary Flavors -->
+            <section class="flavor-section secondary-section">
+                <h3 class="section-title">Sabores Secundarios</h3>
+                <div class="flavors-grid" id="secondaryFlavors">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Order Summary -->
+            <div id="orderSummary" style="display: none;" class="order-summary">
+                <div class="summary-content">
+                    <div class="summary-text">
+                        <h3>Resumen del Pedido</h3>
+                        <p>Total de tortas: <span id="totalQuantity">0</span></p>
+                    </div>
+                    <button type="button" id="whatsappBtn" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        Enviar por WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                ¡Pedido enviado con éxito! Nuestro equipo te contactará pronto.
+            </div>
+        </form>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <h3 class="contact-title">¿Preguntas?</h3>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone contact-icon"></i>
+                    <span class="contact-text">+58 412-123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <span class="contact-text">info@engineerscake.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <span class="contact-text">Caracas, Venezuela</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- WhatsApp Instructions Modal -->
+    <div id="whatsappModal" class="whatsapp-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3 style="margin-bottom: 1rem; color: #2d3748;">¡Pedido Listo para Enviar!</h3>
+            <p style="margin-bottom: 1.5rem; color: #4a5568;">
+                Haz clic en el botón de abajo para abrir WhatsApp con tu pedido pre-formateado.
+                Solo necesitas presionar "Enviar" y ¡listo!
+            </p>
+            <button id="whatsappLink" class="submit-btn" style="width: 100%;">
+                <i class="fab fa-whatsapp"></i> Abrir WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 The Engineer's Cake. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Flavor data
+        const primaryFlavors = [
+            { name: 'Chocolate', emoji: '🍫' },
+            { name: 'Piña', emoji: '🍍' },
+            { name: 'Coco', emoji: '🥥' },
+            { name: 'Durazno', emoji: '🍑' }
+        ];
+
+        const secondaryFlavors = [
+            { name: 'Vainilla', emoji: '🍦' },
+            { name: 'Naranja', emoji: '🍊' },
+            { name: 'Cambur', emoji: '🍌' },
+            { name: 'Marmoleada', emoji: '🍯' }
+        ];
+
+        // Owner's WhatsApp number (replace with actual number)
+        const OWNER_PHONE = '+584267558711'; // Include country code without +
+
+        // Selected flavors state
+        let selectedFlavors = {};
+
+        // DOM elements
+        const primaryContainer = document.getElementById('primaryFlavors');
+        const secondaryContainer = document.getElementById('secondaryFlavors');
+        const orderSummary = document.getElementById('orderSummary');
+        const totalQuantityEl = document.getElementById('totalQuantity');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const successMessage = document.getElementById('successMessage');
+        const whatsappModal = document.getElementById('whatsappModal');
+        const closeModal = document.getElementById('closeModal');
+        const whatsappLink = document.getElementById('whatsappLink');
+
+        // Create flavor card HTML
+        function createFlavorCard(flavor, isPrimary) {
+            const borderColor = isPrimary ? 'var(--yellow-400)' : '#a0aec0';
+            const bgColor = isPrimary ? '#fefcbf' : '#f7fafc';
+            const textColor = isPrimary ? '#975a16' : '#4a5568';
+            
+            return `
+                <div class="flavor-card" style="border-color: ${borderColor}; background-color: ${bgColor};">
+                    <div class="flavor-header">
+                        <div class="flavor-name" style="color: ${textColor};">
+                            <span>${flavor.emoji}</span>
+                            <span>${flavor.name}</span>
+                        </div>
+                        <span class="quantity-badge" id="badge-${flavor.name}" style="display: none;">0</span>
+                    </div>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn decrease-btn" data-flavor="${flavor.name}" ${selectedFlavors[flavor.name] === 0 ? 'disabled' : ''}>-</button>
+                        <span class="quantity-display" id="qty-${flavor.name}" style="color: ${textColor};">0</span>
+                        <button type="button" class="quantity-btn increase-btn" data-flavor="${flavor.name}">+</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render flavor sections
+        function renderFlavors() {
+            primaryContainer.innerHTML = primaryFlavors.map(flavor => createFlavorCard(flavor, true)).join('');
+            secondaryContainer.innerHTML = secondaryFlavors.map(flavor => createFlavorCard(flavor, false)).join('');
+            
+            // Add event listeners
+            document.querySelectorAll('.increase-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const flavor = btn.dataset.flavor;
+                    selectedFlavors[flavor] = (selectedFlavors[flavor] || 0) + 1;
+                    updateUI();
+                });
+            });
+            
+            document.querySelectorAll('.decrease-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const flavor = btn.dataset.flavor;
+                    if (selectedFlavors[flavor] > 0) {
+                        selectedFlavors[flavor]--;
+                        updateUI();
+                    }
+                });
+            });
+        }
+
+        // Update UI based on selected flavors
+        function updateUI() {
+            let total = 0;
+            
+            // Update quantity displays and badges
+            Object.keys(selectedFlavors).forEach(flavor => {
+                const qty = selectedFlavors[flavor];
+                total += qty;
+                
+                const qtyEl = document.getElementById(`qty-${flavor}`);
+                const badgeEl = document.getElementById(`badge-${flavor}`);
+                
+                if (qtyEl) qtyEl.textContent = qty;
+                if (badgeEl) {
+                    badgeEl.textContent = qty;
+                    badgeEl.style.display = qty > 0 ? 'inline-block' : 'none';
+                }
+                
+                // Update decrease button disabled state
+                const decBtn = document.querySelector(`.decrease-btn[data-flavor="${flavor}"]`);
+                if (decBtn) decBtn.disabled = qty === 0;
+            });
+            
+            // Update total quantity
+            totalQuantityEl.textContent = total;
+            
+            // Show/hide order summary
+            orderSummary.style.display = total > 0 ? 'block' : 'none';
+        }
+
+        // Format order message for WhatsApp
+        function formatOrderMessage() {
+            let message = '¡Hola! Quisiera hacer un pedido de tortas desde The Engineer\'s Cake:\n\n';
+            
+            let hasItems = false;
+            
+            // Add primary flavors
+            primaryFlavors.forEach(flavor => {
+                const qty = selectedFlavors[flavor.name] || 0;
+                if (qty > 0) {
+                    hasItems = true;
+                    message += `• ${flavor.name}: ${qty} torta(s)\n`;
+                }
+            });
+            
+            // Add secondary flavors
+            secondaryFlavors.forEach(flavor => {
+                const qty = selectedFlavors[flavor.name] || 0;
+                if (qty > 0) {
+                    hasItems = true;
+                    message += `• ${flavor.name}: ${qty} torta(s)\n`;
+                }
+            });
+            
+            if (!hasItems) {
+                return null;
+            }
+            
+            message += `\nTotal de tortas: ${Object.values(selectedFlavors).reduce((sum, qty) => sum + qty, 0)}`;
+            message += '\n\nPor favor, confírmenme este pedido. ¡Gracias!';
+            
+            return encodeURIComponent(message);
+        }
+
+        // Handle WhatsApp button click
+        whatsappBtn.addEventListener('click', () => {
+            const message = formatOrderMessage();
+            if (!message) {
+                alert('Por favor, selecciona al menos una torta antes de enviar el pedido.');
+                return;
+            }
+            
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${OWNER_PHONE}?text=${message}`;
+            
+            // Update the WhatsApp link in modal
+            whatsappLink.onclick = () => {
+                window.open(whatsappURL, '_blank');
+                whatsappModal.style.display = 'none';
+                showSuccessMessage();
+            };
+            
+            // Show modal
+            whatsappModal.style.display = 'flex';
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            whatsappModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === whatsappModal) {
+                whatsappModal.style.display = 'none';
+            }
+        });
+
+        // Show success message
+        function showSuccessMessage() {
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize the app
+        renderFlavors();
+        updateUI();
+    </script>
+</body>
+</html>
+
